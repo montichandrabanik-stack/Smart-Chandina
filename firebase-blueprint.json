@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "ServiceDetail": {
+      "title": "ServiceDetail",
+      "description": "Details of a service, containing items or text content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "quickNote": { "type": "string" }
+      }
+    },
+    "ServiceAttachment": {
+      "title": "ServiceAttachment",
+      "description": "Large attachment data (PDF or images) stored as base64 string",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "data": { "type": "string" }
+      }
+    },
+    "HotlineItem": {
+      "title": "HotlineItem",
+      "description": "Emergency hotline item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "num": { "type": "string" },
+        "color": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": "ServiceDetail",
+      "description": "Customized service lists and text content"
+    },
+    "/hotlines/{hotlineId}": {
+      "schema": "HotlineItem",
+      "description": "Customized emergency quick hotlines"
+    },
+    "/service_attachments/{attachmentId}": {
+      "schema": "ServiceAttachment",
+      "description": "Large PDF and image files stored as attachments to avoid document limits"
+    }
+  }
+}

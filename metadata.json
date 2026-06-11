@@ -1,0 +1,6 @@
+{
+  "name": "স্মার্ট চান্দিনা",
+  "description": "চান্দিনার সকল তথ্য ও সেবার নির্ভরযোগ্য অ্যাপ",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

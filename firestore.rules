@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper function for ID verification
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Services collection
+    match /services/{serviceId} {
+      allow read, get, list: if true;
+      // Allow writes so developers and admins can sync content dynamically across web/mobile
+      allow write, create, update, delete: if true;
+    }
+
+    // Hotlines collection
+    match /hotlines/{hotlineId} {
+      allow read, get, list: if true;
+      allow write, create, update, delete: if true;
+    }
+    // Submissions collection
+    match /submissions/{submissionId} {
+      allow read, write: if true;
+    }
+    // Service attachments collection
+    match /service_attachments/{attachmentId} {
+      allow read, write: if true;
+    }
+    // Settings collection
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
